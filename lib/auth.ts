@@ -72,6 +72,12 @@ export const {
             })
         ],
         callbacks: {
+            async signIn({ account, profile }) {
+                if (account?.provider === "github") {
+                    return profile?.login === "konstariae"
+                }
+                return true
+            },
             async session({ token, session }) {
                 if (token && session.user) {
                     session.user.id = token.id as string
